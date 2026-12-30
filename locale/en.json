@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Stop completely",
+    "description": "When you press Stop, clears the conversation's queued messages, stops its running subagents and background jobs, and ignores their old completion notices until your next message.",
+    "detail": "docs/DETAIL.md"
+  }
+}

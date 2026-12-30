@@ -1,0 +1,35 @@
+{
+  "name": "@local/dsh-stop-completely",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Makes Stop cancel queued messages, running subagents, and background jobs of the current conversation.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sam-dev1729/dsh-stop-completely.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.4.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

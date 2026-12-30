@@ -1,0 +1,3 @@
+- insert:
+    - id: stop-completely
+      name: '@local/dsh-stop-completely'
