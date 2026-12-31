@@ -167,9 +167,10 @@ export function apply(ctx) {
     }
     const targets = [...state.children]
     if (targets.length > 0) await stopIds(targets)
-    if (disposed || !state.stopping) return
-    killJobs([agent.id, ...targets])
-    if (liveAgent(agent.id) === agent) cancel(agent)
+    // Do not cancel the stopped agent a second time here. A new human prompt
+    // may already be waiting on this capture in pre-step; clearing the inbox
+    // again would discard that message and abort its fresh turn. Old
+    // descendant notices are already rejected by the pre-step filter.
   }
 
   function requestSweep(agent, state) {

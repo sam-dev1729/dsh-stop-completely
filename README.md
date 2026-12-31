@@ -1,6 +1,6 @@
 # Stop completely for DeepSeek Harness
 
-**Version:** 1.0.0 · **Tested against:** DSH `0.4.0-rc.2` · **Repository:** [sam-dev1729/dsh-stop-completely](https://github.com/sam-dev1729/dsh-stop-completely)
+**Version:** 1.0.1 · **Tested against:** DSH `0.4.0-rc.2` (logic tests) · **Repository:** [sam-dev1729/dsh-stop-completely](https://github.com/sam-dev1729/dsh-stop-completely)
 
 A host-only plugin for [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness) that makes the conversation's **Stop** action stop the whole local work tree.
 
@@ -57,6 +57,16 @@ node tests/test-stop.mjs
 It covers root and child stops, queue clearing, descendant cancellation, owned-job kills, blocking old settlement notices, allowing new human messages, pending-child starts during a stop, the rapid Stop-then-send race, ignored non-user cancels, and unload cleanup.
 
 The test uses a fake host context. Live end-to-end verification with the actual Stop button still depends on the user or an integration host exercising a real subagent turn.
+
+## Changelog
+
+### 1.0.1
+
+- Fixed a race in 1.0.0 where cleanup after Stop could cancel the agent a second time, discarding a fresh human message queued immediately after Stop. Regression coverage was added for a stopped session with no descendants.
+
+### 1.0.0
+
+- Initial complete-Stop plugin.
 
 ## License
 

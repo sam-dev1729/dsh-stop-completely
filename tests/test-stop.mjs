@@ -217,6 +217,22 @@ function message(id, kind, senderSessionId) {
   assert.deepEqual(await world.preStep(root, [message('old-after-quick', 'subagent-settled', 'c1')]), { kind: 'reject' })
 }
 
+// With no descendants there is no later await to yield to a new prompt. The
+// cleanup must not cancel the root again after releasing the capture, or the
+// fresh human turn queued behind Stop is discarded.
+{
+  const world = new World()
+  const root = world.addAgent('root')
+  world.userStop(root)
+  const humanStep = world.preStep(root, [message('fresh-after-stop', 'user')])
+  const decision = await humanStep
+  await tick()
+  assert.equal(decision.kind, 'enter')
+  assert.equal(root.cancelCalls.length, 1, 'Stop cleanup must not cancel the fresh turn')
+  assert.equal(root.inboxClears, 1)
+  assert.equal(world.parallelCalls.length, 0)
+}
+
 // Stopping a child directly stops its descendants but does not suppress its parent or siblings.
 {
   const world = new World()

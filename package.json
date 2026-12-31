@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-stop-completely",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Makes Stop cancel queued messages, running subagents, and background jobs of the current conversation.",
   "repository": {
